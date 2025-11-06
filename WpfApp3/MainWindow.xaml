@@ -1,0 +1,42 @@
+﻿<Window x:Class="WpfApp3.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp3"
+        mc:Ignorable="d"
+        Title="Lista produktów" Height="450" Width="800">
+    <StackPanel>
+        <DataGrid x:Name="lista_produktow" ItemsSource="{Binding ProduktList}"/>
+        <TextBlock>lista inaczej</TextBlock>
+        <!--ocena bdb i wyzej-->
+        <DataGrid x:Name="lista_produktow2" ItemsSource="{Binding ProduktList}"
+                  AutoGenerateColumns="False"
+                  >
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="nazwa produktu"
+                                    Binding="{Binding Nazwa}"/>
+                <DataGridCheckBoxColumn Header="czy produkt jest dostepny"
+                                        Binding="{Binding Dostepnosc}"/>
+                <DataGridComboBoxColumn Header="kategoria produktu"
+                                        x:Name="kategoriaComboBoxItem"
+                                        SelectedValueBinding="{Binding Kategoria}"/>
+            </DataGrid.Columns>
+            
+        </DataGrid>
+        <TextBlock>Formularz dodawania nowego produktu</TextBlock>
+        <Label Content="Nazwa produktu"/>
+        <TextBox x:Name="nazwaTextBox"></TextBox>
+        <Label Content="dostępność"/>
+        <CheckBox x:Name="dostepnoscCheckBox">Czy dostępny</CheckBox>
+        <Label>Kategoria</Label>
+        <ComboBox x:Name="kategoriaComboBox2">
+           
+        </ComboBox>
+        <Button Content="Dodaj produkt" Click="Button_Click">
+            
+        </Button>
+    </StackPanel>
+</Window>
+    
+   
